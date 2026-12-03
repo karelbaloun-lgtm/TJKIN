@@ -2165,8 +2165,6 @@ body.maj-mode #hlavni-logo {
     right: 0;
     height: 68px;
     background: var(--navy);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 -2px 16px rgba(0,0,0,0.3), 0 -1px 0 rgba(255,255,255,0.08);
     z-index: 1000;
     overflow: visible;
@@ -2210,6 +2208,7 @@ body.maj-mode #hlavni-logo {
     z-index: 1;
     padding: 10px 0 6px;
     transition: color 0.3s;
+    touch-action: manipulation;
 }
 
 .mob-nav__item.active {
@@ -2224,7 +2223,7 @@ body.maj-mode #hlavni-logo {
 
 .mob-nav__item.active svg {
     transform: translateY(-26px);
-    stroke: #7b3f00;
+    stroke: var(--akcni-barva);
 }
 
 .mob-nav__item span {

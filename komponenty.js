@@ -387,37 +387,37 @@ function vlozMobileNav() {
             href: 'index.html',
             label: 'Úvod',
             barva: '#fbc02d',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
         },
         {
             href: 'aktuality.html',
             label: 'Aktuality',
             barva: '#fbc02d',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`
         },
         ...(jeMeziMostyMob ? [{
             href: 'mezi_mosty.html',
             label: 'Mezi mosty',
             barva: '#0d47a1',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12c2-4 4-6 6-6s4 4 6 4 4-4 6-4"/><path d="M2 17c2-1 4-2 6-2s4 2 6 2 4-2 6-2"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12c2-4 4-6 6-6s4 4 6 4 4-4 6-4"/><path d="M2 17c2-1 4-2 6-2s4 2 6 2 4-2 6-2"/></svg>`
         }] : []),
         {
             href: 'terminovka.html',
             label: 'Termínovka',
             barva: '#fbc02d',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`
         },
         {
             href: 'fotogalerie.html',
             label: 'Galerie',
             barva: '#fbc02d',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
         },
         {
             href: 'kontakt.html',
             label: 'Kontakt',
             barva: '#fbc02d',
-            ikona: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
+            ikona: `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
         }
     ];
 
@@ -427,10 +427,10 @@ function vlozMobileNav() {
     });
 
     const navHTML = `
-    <nav class="mob-nav">
+    <nav class="mob-nav" aria-label="Mobilní navigace">
         <div class="mob-nav__bublina" style="background:${polozky[activeIndex].barva}"></div>
         ${polozky.map((p, i) => `
-            <a href="${p.href}" class="mob-nav__item${i === activeIndex ? ' active' : ''}" data-barva="${p.barva}" data-index="${i}">
+            <a href="${p.href}" class="mob-nav__item${i === activeIndex ? ' active' : ''}" data-barva="${p.barva}" data-index="${i}"${i === activeIndex ? ' aria-current="page"' : ''}>
                 ${p.ikona}
                 <span>${p.label}</span>
             </a>`).join('')}
@@ -442,13 +442,22 @@ function vlozMobileNav() {
     requestAnimationFrame(() => {
         posunBublinu(activeIndex);
 
+        window.addEventListener('resize', () => {
+            const activeEl = document.querySelector('.mob-nav__item.active');
+            if (activeEl) posunBublinu(parseInt(activeEl.dataset.index));
+        }, { passive: true });
+
         // Animace při kliknutí (vizuální feedback před přechodem na stránku)
         document.querySelectorAll('.mob-nav__item').forEach(item => {
             item.addEventListener('click', function(e) {
                 const idx = parseInt(this.dataset.index);
                 const barva = this.dataset.barva;
-                document.querySelectorAll('.mob-nav__item').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.mob-nav__item').forEach(el => {
+                    el.classList.remove('active');
+                    el.removeAttribute('aria-current');
+                });
                 this.classList.add('active');
+                this.setAttribute('aria-current', 'page');
                 document.querySelector('.mob-nav__bublina').style.background = barva;
                 posunBublinu(idx);
             });
