@@ -2159,79 +2159,71 @@ body.maj-mode #hlavni-logo {
 .mob-nav {
     display: none;
     position: fixed;
-    top: auto !important;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 68px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 36px);
+    max-width: 540px;
+    height: 60px;
     background: var(--navy);
-    box-shadow: 0 -2px 16px rgba(0,0,0,0.3), 0 -1px 0 rgba(255,255,255,0.08);
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.07);
     z-index: 1000;
-    overflow: visible;
-    padding-bottom: env(safe-area-inset-bottom);
+    overflow: hidden;
     align-items: center;
+    gap: 0;
 }
 
 @media (max-width: 768px) {
     .mob-nav { display: flex; }
-    body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-}
-
-/* Plovoucí barevná bublina */
-.mob-nav__bublina {
-    position: absolute;
-    top: -20px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                background 0.35s ease;
-    pointer-events: none;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-    z-index: 0;
+    body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
 }
 
 .mob-nav__item {
     flex: 1;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
     text-decoration: none;
     color: rgba(255,255,255,0.35);
-    font-size: 0.58em;
-    font-weight: 600;
-    letter-spacing: 0.4px;
+    font-size: 0.65em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
-    position: relative;
-    z-index: 1;
-    padding: 10px 0 6px;
-    transition: color 0.3s;
+    overflow: hidden;
+    padding: 0 4px;
+    height: 100%;
+    transition: flex 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.25s;
     touch-action: manipulation;
 }
 
 .mob-nav__item.active {
-    color: rgba(255,255,255,0.95);
+    flex: 2.4;
+    color: var(--akcni-barva);
 }
 
 .mob-nav__item svg {
-    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                stroke 0.3s;
+    flex-shrink: 0;
     stroke: currentColor;
+    transition: stroke 0.25s;
 }
 
 .mob-nav__item.active svg {
-    transform: translateY(-26px);
     stroke: var(--akcni-barva);
 }
 
 .mob-nav__item span {
-    transition: opacity 0.25s, transform 0.25s;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: max-width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s;
 }
 
 .mob-nav__item.active span {
-    opacity: 0;
-    transform: translateY(4px);
+    max-width: 90px;
+    opacity: 1;
 }
 

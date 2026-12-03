@@ -428,9 +428,8 @@ function vlozMobileNav() {
 
     const navHTML = `
     <nav class="mob-nav" aria-label="Mobilní navigace">
-        <div class="mob-nav__bublina" style="background:${polozky[activeIndex].barva}"></div>
         ${polozky.map((p, i) => `
-            <a href="${p.href}" class="mob-nav__item${i === activeIndex ? ' active' : ''}" data-barva="${p.barva}" data-index="${i}"${i === activeIndex ? ' aria-current="page"' : ''}>
+            <a href="${p.href}" class="mob-nav__item${i === activeIndex ? ' active' : ''}" data-index="${i}"${i === activeIndex ? ' aria-current="page"' : ''}>
                 ${p.ikona}
                 <span>${p.label}</span>
             </a>`).join('')}
@@ -438,29 +437,15 @@ function vlozMobileNav() {
 
     document.body.insertAdjacentHTML('beforeend', navHTML);
 
-    // Nastav počáteční pozici bubliny
-    requestAnimationFrame(() => {
-        posunBublinu(activeIndex);
-
-        window.addEventListener('resize', () => {
-            const activeEl = document.querySelector('.mob-nav__item.active');
-            if (activeEl) posunBublinu(parseInt(activeEl.dataset.index));
-        }, { passive: true });
-
-        // Animace při kliknutí (vizuální feedback před přechodem na stránku)
-        document.querySelectorAll('.mob-nav__item').forEach(item => {
-            item.addEventListener('click', function(e) {
-                const idx = parseInt(this.dataset.index);
-                const barva = this.dataset.barva;
-                document.querySelectorAll('.mob-nav__item').forEach(el => {
-                    el.classList.remove('active');
-                    el.removeAttribute('aria-current');
-                });
-                this.classList.add('active');
-                this.setAttribute('aria-current', 'page');
-                document.querySelector('.mob-nav__bublina').style.background = barva;
-                posunBublinu(idx);
+    // Vizuální feedback při kliknutí (před přechodem na stránku)
+    document.querySelectorAll('.mob-nav__item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.mob-nav__item').forEach(el => {
+                el.classList.remove('active');
+                el.removeAttribute('aria-current');
             });
+            this.classList.add('active');
+            this.setAttribute('aria-current', 'page');
         });
     });
 }
@@ -507,14 +492,6 @@ function vlozMobileNav() {
     });
 })();
 
-function posunBublinu(index) {
-    const nav = document.querySelector('.mob-nav');
-    const bublina = document.querySelector('.mob-nav__bublina');
-    if (!nav || !bublina) return;
-    const pocetPolozek = nav.querySelectorAll('.mob-nav__item').length;
-    const sirkaPolozky = nav.offsetWidth / pocetPolozek;
-    bublina.style.left = (index * sirkaPolozky + sirkaPolozky / 2 - 28) + 'px';
-}
 
 /* =========================================
    7. LOGO – výbuch (krátké kliknutí)
