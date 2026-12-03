@@ -218,6 +218,7 @@ function initChatbot() {
         outline: none;
     }
     .kin-chat-input:focus { border-color: #d32f2f; }
+    .kin-chat-input:focus-visible { outline: 2px solid #d32f2f; outline-offset: 2px; }
     .kin-chat-input::placeholder { color: #b08080; }
 
     .kin-send-btn {
@@ -285,6 +286,7 @@ function initChatbot() {
         display: block;
     }
     .kin-form-field:focus { border-color: #d32f2f; }
+    .kin-form-field:focus-visible { outline: 2px solid #d32f2f; outline-offset: 2px; }
     textarea.kin-form-field { resize: vertical; min-height: 60px; }
     .kin-form-send-btn {
         background: #d32f2f;

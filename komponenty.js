@@ -11,7 +11,7 @@ function vlozMenu() {
 
     const menuHTML = `
     <nav>
-        <div class="hamburger" onclick="prepnoutMenu()"><svg xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></div>
+        <button class="hamburger" onclick="prepnoutMenu()" aria-label="Otevřít menu"><svg xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
         <div class="menu-polozky" id="mojeMenu">
             <a href="index.html">Úvod</a>
             <a href="aktuality.html">Aktuality</a>
@@ -580,7 +580,7 @@ function vlozMdzModal() {
     <div id="modal-mdz" class="modal-overlay" style="display: flex;">
         <div class="modal-box" style="border-top-color: #e91e63; max-width: 450px;">
             
-            <span class="zavrit-krizek" onclick="sessionStorage.setItem('mdzZavreno', 'true'); document.getElementById('modal-mdz').remove()">×</span>
+            <button class="zavrit-krizek" aria-label="Zavřít" onclick="sessionStorage.setItem('mdzZavreno', 'true'); document.getElementById('modal-mdz').remove()">×</button>
             
             <img src="images/logos/logo_mdz.png" alt="MDŽ KIN" style="width: 100%; max-width: 250px; margin-bottom: 15px; border-radius: 10px;">
             <h2 style="color: #c2185b; margin-bottom: 10px; border:none;">Vše nejlepší našim ženám! 💐</h2>

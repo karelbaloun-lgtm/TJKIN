@@ -203,7 +203,9 @@ nav a.nav-aktivni {
 .hamburger {
     display: none; font-size: 30px; cursor: pointer;
     color: white; padding: 10px 20px; margin-right: auto;
+    background: none; border: none; line-height: 1;
 }
+.hamburger:focus-visible { outline: 2px solid var(--akcni-barva); outline-offset: 2px; border-radius: 4px; }
 
 /* ── DROPDOWN PODMENU ── */
 .menu-dropdown {
@@ -602,6 +604,7 @@ table td {
     padding: 15px 20px; border-bottom: 1px solid #f0f0f0;
     color: #444; vertical-align: middle; font-size: 0.95em;
     background: white; transition: background 0.2s;
+    font-variant-numeric: tabular-nums;
 }
 table a {
     color: var(--hlavni-barva); font-weight: 700; text-decoration: none;
@@ -637,6 +640,7 @@ input[type=text], input[type=email], textarea, .newsletter-input {
     border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
 }
 input:focus, textarea:focus { border-color: var(--hlavni-barva); outline: none; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--hlavni-barva); outline-offset: 2px; }
 
 .newsletter-sidebar {
     background: linear-gradient(135deg, #2c3e50, #000000); color: white;
@@ -1267,6 +1271,38 @@ body.dark-mode ::-webkit-scrollbar-thumb:hover { background: var(--akcni-barva);
     body.dark-mode nav a { border-top-color: rgba(255,255,255,0.07); }
 }
 
+/* =========================================
+   PŘÍSTUPNOST – prefers-reduced-motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   DARK MODE – CSS fallback (bez JS)
+   Pro případ, že JS ještě nenačetl .dark-mode třídu
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+    body:not(.dark-mode) {
+        --pozadi-stranky: #0f1923;
+        --pozadi-obsahu: #192230;
+        --pozadi-sekce: #1e2d3d;
+        --barva-border: rgba(255,255,255,0.09);
+        --hlavni-barva: #ef5350;
+        --akcni-barva: #ffd54f;
+        --barva-nadpisu: #f0eeec;
+        --barva-textu: #f0ede8;
+        color-scheme: dark;
+        background-color: #0f1923;
+        color: #f0ede8;
+    }
+}
+
 /* Sezónní módy jsou v sezony.css */
 
 /* --- SILVESTROVSKÝ SPECIÁL --- */
@@ -1582,9 +1618,16 @@ footer {
     cursor: pointer;
     line-height: 1;
     transition: color 0.2s;
+    background: none; border: none; padding: 0;
 }
 
 .zavrit-krizek:hover {
+    color: var(--hlavni-barva);
+}
+.zavrit-krizek:focus-visible {
+    outline: 2px solid var(--hlavni-barva);
+    outline-offset: 4px;
+    border-radius: 4px;
     color: var(--hlavni-barva);
 }
 
