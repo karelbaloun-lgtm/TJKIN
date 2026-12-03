@@ -2159,6 +2159,7 @@ body.maj-mode #hlavni-logo {
 .mob-nav {
     display: none;
     position: fixed;
+    top: auto !important;
     bottom: calc(14px + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
