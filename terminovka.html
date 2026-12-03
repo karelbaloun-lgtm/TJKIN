@@ -361,6 +361,20 @@
             .term-slider-opt { transition: none; }
         }
 
+        .term-ics-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 0.8em;
+            color: #aaa;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 150ms;
+        }
+        .term-ics-link:hover { color: var(--hlavni-barva); }
+        @media (prefers-reduced-motion: reduce) { .term-ics-link { transition: none; } }
+
         /* Tisk */
         #print-hlavicka {
             display: none;
@@ -472,6 +486,11 @@
                 <div class="term-slider-opt aktivni" id="term-slider-2026">2026</div>
                 <div class="term-slider-opt" id="term-slider-2027">2027</div>
             </div>
+            <br>
+            <a class="term-ics-link" onclick="stahnoutICS(); return false;" href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                Přidat všechny závody do kalendáře
+            </a>
         </div>
 
         <!-- ===== SEZÓNA 2026 ===== -->
@@ -888,6 +907,57 @@
             });
 
             wrap.innerHTML = html;
+        }
+
+        function icsDate(str) {
+            return str.replace(/-/g, '');
+        }
+        function icsDateEnd(start, konec) {
+            var d = new Date(konec || start);
+            d.setDate(d.getDate() + 1);
+            return d.toISOString().slice(0, 10).replace(/-/g, '');
+        }
+        function cistyText(s) {
+            return s.replace(/<[^>]*>/g, '').replace(/,/g, '\\,').replace(/;/g, '\\;');
+        }
+
+        function stahnoutICS() {
+            var seznam = aktivniRok === '2026'
+                ? zavodyJaro.concat(zavodyDalka, zavodyPodzim)
+                : zavodyJaro27;
+
+            var lines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//KIN České Budějovice//Termínovka ' + aktivniRok + '//CS',
+                'X-WR-CALNAME:KIN ČB – Závody ' + aktivniRok,
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH'
+            ];
+
+            seznam.forEach(function(z) {
+                if (!z.kalendarStart) return;
+                lines.push('BEGIN:VEVENT');
+                lines.push('DTSTART;VALUE=DATE:' + icsDate(z.kalendarStart));
+                lines.push('DTEND;VALUE=DATE:' + icsDateEnd(z.kalendarStart, z.kalendarKonec));
+                lines.push('SUMMARY:' + cistyText(z.nazev));
+                if (z.misto) lines.push('LOCATION:' + cistyText(z.misto));
+                if (z.odkazZavod) lines.push('URL:' + z.odkazZavod);
+                lines.push('UID:kin-' + z.kalendarStart + '-' + Math.abs(z.nazev.split('').reduce(function(a,c){return (a<<5)-a+c.charCodeAt(0)|0;},0)) + '@kinplavani.cz');
+                lines.push('END:VEVENT');
+            });
+
+            lines.push('END:VCALENDAR');
+
+            var blob = new Blob([lines.join('\r\n')], {type: 'text/calendar;charset=utf-8'});
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'kin-zavody-' + aktivniRok + '.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
         }
 
         var aktivniRok = '2026';
