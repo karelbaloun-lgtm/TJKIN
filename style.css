@@ -7,7 +7,7 @@
     --hlavni-barva: #d32f2f;      /* Červená */
     --tmava-barva: #b71c1c;       /* Tmavě červená */
     --akcni-barva: #f9a825;       /* Zlatá */
-    --navy: #0d1b2a;              /* Navy – navigace, dark accenty */
+    --navy: #1a0000;              /* Tmavě červená – navigace, dark accenty */
     --pozadi-stranky: #faf8f5;
     --pozadi-obsahu: #ffffff;
     --pozadi-sekce: #f8f9fa;      /* Pozadí sekcí (nabor, boxy…) */
@@ -1071,7 +1071,7 @@ body.dark-mode {
 
 /* --- Navigace --- */
 body.dark-mode nav {
-    background: #0d1b2a;
+    background: #1a0000;
     border-bottom: 1px solid rgba(255,255,255,0.08);
     box-shadow: 0 2px 20px rgba(0,0,0,0.4);
 }
