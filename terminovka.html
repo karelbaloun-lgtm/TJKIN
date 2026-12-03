@@ -315,35 +315,50 @@
             .term-item { gap: 10px; padding: 10px 14px; }
         }
 
-        /* Přepínač roku */
+        /* Přepínač roku – slider */
         .term-prepinac {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
-        .term-rok-btn {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1em;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            padding: 7px 22px;
-            border-radius: 8px;
-            border: 2px solid var(--barva-border, #dee2e6);
-            background: transparent;
-            color: #888;
+        .term-slider {
+            display: inline-flex;
+            position: relative;
+            background: rgba(0,0,0,0.06);
+            border-radius: 12px;
+            padding: 4px;
             cursor: pointer;
-            transition: border-color 150ms, color 150ms, background 150ms;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
-        .term-rok-btn:hover {
-            border-color: var(--hlavni-barva);
-            color: var(--hlavni-barva);
-        }
-        .term-rok-btn.aktivni {
-            border-color: var(--hlavni-barva);
+        .term-slider-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            height: calc(100% - 8px);
+            border-radius: 8px;
             background: var(--hlavni-barva);
-            color: #fff;
+            transition: left 220ms cubic-bezier(.4,0,.2,1), width 220ms cubic-bezier(.4,0,.2,1);
+            z-index: 0;
         }
-        @media (prefers-reduced-motion: reduce) { .term-rok-btn { transition: none; } }
+        .term-slider-opt {
+            position: relative;
+            z-index: 1;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.15em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 8px 32px;
+            border-radius: 8px;
+            color: #888;
+            transition: color 180ms;
+        }
+        .term-slider-opt.aktivni { color: #fff; }
+        @media (max-width: 480px) {
+            .term-slider-opt { padding: 7px 24px; font-size: 1.05em; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .term-slider-thumb { transition: none; }
+            .term-slider-opt { transition: none; }
+        }
 
         /* Tisk */
         #print-hlavicka {
@@ -451,8 +466,11 @@
 
         <!-- Přepínač roku -->
         <div class="term-prepinac">
-            <button class="term-rok-btn" data-rok="2026" onclick="prepnoutRok('2026')">2026</button>
-            <button class="term-rok-btn" data-rok="2027" onclick="prepnoutRok('2027')">2027</button>
+            <div class="term-slider" id="term-slider" onclick="prepnoutRok(aktivniRok === '2026' ? '2027' : '2026')">
+                <div class="term-slider-thumb" id="term-slider-thumb"></div>
+                <div class="term-slider-opt aktivni" id="term-slider-2026">2026</div>
+                <div class="term-slider-opt" id="term-slider-2027">2027</div>
+            </div>
         </div>
 
         <!-- ===== SEZÓNA 2026 ===== -->
@@ -871,12 +889,23 @@
             wrap.innerHTML = html;
         }
 
+        var aktivniRok = '2026';
+
         function prepnoutRok(rok) {
+            aktivniRok = rok;
             document.getElementById('season-2026').style.display = rok === '2026' ? '' : 'none';
             document.getElementById('season-2027').style.display = rok === '2027' ? '' : 'none';
-            document.querySelectorAll('.term-rok-btn').forEach(btn => {
-                btn.classList.toggle('aktivni', btn.dataset.rok === rok);
-            });
+
+            var opt2026 = document.getElementById('term-slider-2026');
+            var opt2027 = document.getElementById('term-slider-2027');
+            var thumb   = document.getElementById('term-slider-thumb');
+            var aktOpt  = rok === '2026' ? opt2026 : opt2027;
+            var druhy   = rok === '2026' ? opt2027 : opt2026;
+            aktOpt.classList.add('aktivni');
+            druhy.classList.remove('aktivni');
+            thumb.style.left  = (aktOpt.offsetLeft - 4) + 'px';
+            thumb.style.width = aktOpt.offsetWidth + 'px';
+
             history.replaceState(null, '', '#' + rok);
         }
 
@@ -890,12 +919,17 @@
             // Automaticky zobraz rok s nejbližším závodem, nebo rok z URL hash
             const hashRok = location.hash === '#2027' ? '2027' : null;
             const dnes = new Date(); dnes.setHours(0,0,0,0);
-            const maJaro26Budouci = zavodyJaro.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
-            const maDalka26Budouci = zavodyDalka.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
-            const maPodzim26Budouci = zavodyPodzim.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
-            const ma2026Budouci = maJaro26Budouci || maDalka26Budouci || maPodzim26Budouci;
+            const ma2026Budouci = [].concat(zavodyJaro, zavodyDalka, zavodyPodzim)
+                .some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
             const vychoziRok = hashRok || (ma2026Budouci ? '2026' : '2027');
-            prepnoutRok(vychoziRok);
+
+            // Nejdřív nastav display, pak až browser vykreslí layouty, inicializuj thumb
+            document.getElementById('season-2026').style.display = vychoziRok === '2026' ? '' : 'none';
+            document.getElementById('season-2027').style.display = vychoziRok === '2027' ? '' : 'none';
+            aktivniRok = vychoziRok;
+            requestAnimationFrame(function() {
+                prepnoutRok(vychoziRok);
+            });
         });
     </script>
 
