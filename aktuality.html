@@ -679,6 +679,36 @@
         .odkaz-zavodnik:hover { text-decoration-color: var(--hlavni-barva); }
         body.dark-mode .odkaz-zavodnik { color: #ef9a9a; text-decoration-color: rgba(239,154,154,0.4); }
         body.dark-mode .odkaz-zavodnik:hover { text-decoration-color: #ef9a9a; }
+
+        /* ===== STRÁNKOVÁNÍ ===== */
+        .akt-pager {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 32px 0 16px;
+            flex-wrap: wrap;
+        }
+        .akt-pager-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1.5px solid var(--barva-border);
+            background: var(--pozadi-obsahu);
+            color: var(--barva-textu);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color 150ms, background 150ms, color 150ms;
+            letter-spacing: 0.03em;
+        }
+        .akt-pager-btn:hover:not(:disabled) { border-color: var(--hlavni-barva); color: var(--hlavni-barva); }
+        .akt-pager-btn.aktivni { background: var(--hlavni-barva); border-color: var(--hlavni-barva); color: #fff; }
+        .akt-pager-btn:disabled { opacity: 0.35; cursor: default; }
+        body.dark-mode .akt-pager-btn { background: var(--pozadi-sekce); }
     </style>
     <!-- Lenis smooth scroll -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
@@ -1825,6 +1855,8 @@
                 </div>
             </article>
 
+            <div id="akt-pagination"></div>
+
             <div class="archiv-odkaz">
                 <p>Hledáte starší výsledky a články?</p>
                 <a href="archiv.html" class="tlacitko-invert">Přejít do archivu starších zpráv</a>
@@ -2152,6 +2184,85 @@
                 }, 1200);
             }
         })();
+    </script>
+
+    <script>
+    (function () {
+        var CLANKU = 6;
+        var clanky = Array.from(document.querySelectorAll('.aktuality-clanky .clanek'));
+        if (clanky.length <= CLANKU) return;
+
+        var celkem = Math.ceil(clanky.length / CLANKU);
+        var aktualni = 1;
+
+        function idNaStranu(id) {
+            var el = id ? document.getElementById(id) : null;
+            if (!el || !el.classList.contains('clanek')) return 1;
+            var idx = clanky.indexOf(el);
+            return idx >= 0 ? Math.floor(idx / CLANKU) + 1 : 1;
+        }
+
+        function zHash() {
+            var m = location.hash.match(/[#&]page=(\d+)/);
+            if (m) return Math.max(1, Math.min(parseInt(m[1]), celkem));
+            var id = location.hash.replace('#', '');
+            if (id) return idNaStranu(id);
+            return 1;
+        }
+
+        function zobraz(cislo, scroll) {
+            aktualni = Math.max(1, Math.min(cislo, celkem));
+            var od = (aktualni - 1) * CLANKU;
+            clanky.forEach(function (c, i) {
+                c.style.display = (i >= od && i < od + CLANKU) ? '' : 'none';
+            });
+            renderPager();
+            if (scroll) {
+                var hlavicka = document.querySelector('.aktuality-clanky');
+                if (hlavicka) hlavicka.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            var url = aktualni > 1 ? '#page=' + aktualni : location.pathname + location.search;
+            history.replaceState(null, '', url);
+        }
+
+        function renderPager() {
+            var el = document.getElementById('akt-pagination');
+            if (!el) return;
+            var h = '<div class="akt-pager">';
+            h += '<button class="akt-pager-btn"' + (aktualni <= 1 ? ' disabled' : '') + ' onclick="aktP(' + (aktualni - 1) + ')">← Novější</button>';
+            for (var i = 1; i <= celkem; i++) {
+                h += '<button class="akt-pager-btn' + (i === aktualni ? ' aktivni' : '') + '" onclick="aktP(' + i + ')">' + i + '</button>';
+            }
+            h += '<button class="akt-pager-btn"' + (aktualni >= celkem ? ' disabled' : '') + ' onclick="aktP(' + (aktualni + 1) + ')">Starší →</button>';
+            h += '</div>';
+            el.innerHTML = h;
+        }
+
+        window.aktP = function (n) { zobraz(n, true); };
+
+        // Sidebar linky — přepni na správnou stranu při kliknutí
+        document.querySelectorAll('.akt-clanek[href]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                var id = (this.getAttribute('href') || '').replace('#', '');
+                var strana = idNaStranu(id);
+                if (strana !== aktualni) {
+                    e.preventDefault();
+                    zobraz(strana, false);
+                    setTimeout(function () {
+                        var el = document.getElementById(id);
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                }
+            });
+        });
+
+        window.addEventListener('hashchange', function () {
+            var nova = zHash();
+            if (nova !== aktualni) zobraz(nova, false);
+        });
+
+        zobraz(zHash(), false);
+    })();
     </script>
 </body>
 </html>
