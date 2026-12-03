@@ -315,6 +315,36 @@
             .term-item { gap: 10px; padding: 10px 14px; }
         }
 
+        /* Přepínač roku */
+        .term-prepinac {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .term-rok-btn {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1em;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 7px 22px;
+            border-radius: 8px;
+            border: 2px solid var(--barva-border, #dee2e6);
+            background: transparent;
+            color: #888;
+            cursor: pointer;
+            transition: border-color 150ms, color 150ms, background 150ms;
+        }
+        .term-rok-btn:hover {
+            border-color: var(--hlavni-barva);
+            color: var(--hlavni-barva);
+        }
+        .term-rok-btn.aktivni {
+            border-color: var(--hlavni-barva);
+            background: var(--hlavni-barva);
+            color: #fff;
+        }
+        @media (prefers-reduced-motion: reduce) { .term-rok-btn { transition: none; } }
+
         /* Tisk */
         #print-hlavicka {
             display: none;
@@ -412,45 +442,50 @@
 
     <header class="hlavicka">
         <img src="images/logos/logo.png" class="logo-oddilu" alt="Logo KIN" id="hlavni-logo">
-        <h1>Termínová listina 2026/2027</h1>
-        <p class="podnadpis">Plán závodů a soustředění na nadcházející sezónu</p>
+        <h1>Termínová listina</h1>
+        <p class="podnadpis">Přehled závodního plánu KIN České Budějovice</p>
     </header>
 
     <div class="term-wrapper">
     <div class="obsah">
 
-        <!-- ===== LEDEN – ČERVEN ===== -->
-        <div class="term-sekce">
-            <div class="term-sekce-header">
-                <span class="term-sekce-pill">Leden – Červen</span>
-            </div>
-            <div id="list-jaro"></div>
+        <!-- Přepínač roku -->
+        <div class="term-prepinac">
+            <button class="term-rok-btn" data-rok="2026" onclick="prepnoutRok('2026')">2026</button>
+            <button class="term-rok-btn" data-rok="2027" onclick="prepnoutRok('2027')">2027</button>
         </div>
 
-        <!-- ===== ČERVENEC – SRPEN · DÁLKOVÉ ===== -->
-        <div class="term-sekce">
-            <div class="term-sekce-header dalka">
-                <span class="term-sekce-pill dalka">Červenec – Srpen</span>
-                <span class="term-sekce-sub">Dálkové plavání &amp; otevřená voda</span>
+        <!-- ===== SEZÓNA 2026 ===== -->
+        <div id="season-2026">
+            <div class="term-sekce">
+                <div class="term-sekce-header">
+                    <span class="term-sekce-pill">Leden – Červen</span>
+                </div>
+                <div id="list-jaro"></div>
             </div>
-            <div id="list-dalka"></div>
+            <div class="term-sekce">
+                <div class="term-sekce-header dalka">
+                    <span class="term-sekce-pill dalka">Červenec – Srpen</span>
+                    <span class="term-sekce-sub">Dálkové plavání &amp; otevřená voda</span>
+                </div>
+                <div id="list-dalka"></div>
+            </div>
+            <div class="term-sekce">
+                <div class="term-sekce-header podzim">
+                    <span class="term-sekce-pill podzim">Září – Prosinec</span>
+                </div>
+                <div id="list-podzim"></div>
+            </div>
         </div>
 
-        <!-- ===== ZÁŘÍ – PROSINEC ===== -->
-        <div class="term-sekce">
-            <div class="term-sekce-header podzim">
-                <span class="term-sekce-pill podzim">Září – Prosinec</span>
+        <!-- ===== SEZÓNA 2027 ===== -->
+        <div id="season-2027">
+            <div class="term-sekce">
+                <div class="term-sekce-header">
+                    <span class="term-sekce-pill">Leden – Červen</span>
+                </div>
+                <div id="list-jaro27"></div>
             </div>
-            <div id="list-podzim"></div>
-        </div>
-
-        <!-- ===== LEDEN – ČERVEN 2027 ===== -->
-        <hr style="border:0; border-top: 2px solid rgba(0,0,0,0.08); margin: 28px 0 20px;">
-        <div class="term-sekce">
-            <div class="term-sekce-header">
-                <span class="term-sekce-pill">Leden – Červen 2027</span>
-            </div>
-            <div id="list-jaro27"></div>
         </div>
 
         <!-- ===== PATIČKA ===== -->
@@ -836,6 +871,15 @@
             wrap.innerHTML = html;
         }
 
+        function prepnoutRok(rok) {
+            document.getElementById('season-2026').style.display = rok === '2026' ? '' : 'none';
+            document.getElementById('season-2027').style.display = rok === '2027' ? '' : 'none';
+            document.querySelectorAll('.term-rok-btn').forEach(btn => {
+                btn.classList.toggle('aktivni', btn.dataset.rok === rok);
+            });
+            history.replaceState(null, '', '#' + rok);
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             oznacNejblizsi([zavodyJaro, zavodyPodzim, zavodyDalka, zavodyJaro27]);
             vykresliSeznam(zavodyJaro,   "list-jaro",   "jaro");
@@ -843,12 +887,15 @@
             vykresliSeznam(zavodyPodzim, "list-podzim", "podzim");
             vykresliSeznam(zavodyJaro27, "list-jaro27", "jaro");
 
-            const prvniBuduci = document.querySelector('.term-item:not(.minuly)');
-            if (prvniBuduci) {
-                setTimeout(() => {
-                    prvniBuduci.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 300);
-            }
+            // Automaticky zobraz rok s nejbližším závodem, nebo rok z URL hash
+            const hashRok = location.hash === '#2027' ? '2027' : null;
+            const dnes = new Date(); dnes.setHours(0,0,0,0);
+            const maJaro26Budouci = zavodyJaro.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
+            const maDalka26Budouci = zavodyDalka.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
+            const maPodzim26Budouci = zavodyPodzim.some(z => z.kalendarStart && new Date(z.kalendarStart) >= dnes);
+            const ma2026Budouci = maJaro26Budouci || maDalka26Budouci || maPodzim26Budouci;
+            const vychoziRok = hashRok || (ma2026Budouci ? '2026' : '2027');
+            prepnoutRok(vychoziRok);
         });
     </script>
 
