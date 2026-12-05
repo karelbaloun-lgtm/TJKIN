@@ -237,6 +237,7 @@ document.addEventListener('keydown', function(event) {
     var touchStartX = 0;
     var touchStartY = 0;
     var lb = document.getElementById("lightbox");
+    if (!lb) return;
     lb.addEventListener('touchstart', function(e) {
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
