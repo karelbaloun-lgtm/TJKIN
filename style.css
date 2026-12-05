@@ -2162,7 +2162,7 @@ body.maj-mode #hlavni-logo {
     top: auto !important;
     bottom: calc(14px + env(safe-area-inset-bottom));
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateZ(0);
     width: calc(100% - 36px);
     max-width: 540px;
     height: 60px;
