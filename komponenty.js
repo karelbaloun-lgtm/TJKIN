@@ -233,6 +233,23 @@ document.addEventListener('keydown', function(event) {
         else if (event.key === "Escape") zavritLightbox();
     }
 });
+(function() {
+    var touchStartX = 0;
+    var touchStartY = 0;
+    document.addEventListener('touchstart', function(e) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchend', function(e) {
+        if (document.getElementById("lightbox").style.display !== "block") return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+            if (dx < 0) posunSlidu(1);
+            else posunSlidu(-1);
+        }
+    }, { passive: true });
+}());
 document.addEventListener("contextmenu", function(e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
 // Google Analytics
