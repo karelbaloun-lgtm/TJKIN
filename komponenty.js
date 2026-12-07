@@ -14,7 +14,7 @@ function vlozMenu() {
         <button class="hamburger" onclick="prepnoutMenu()" aria-label="Otevřít menu"><svg xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
         <div class="menu-polozky" id="mojeMenu">
             <a href="index.html">Úvod</a>
-            <a href="aktuality.html">Aktuality</a>
+            <a href="aktuality.html">Co je nového?</a>
             <a href="terminovka.html">Termínovka</a>
             ${jeMeziMostyMenu ? `<a href="mezi_mosty.html" style="color:#ffd700;font-weight:700;"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-.15em;margin-right:.25em"><path d="M12 2C6.67 6.55 4 10.48 4 13.8 4 18.78 7.8 22 12 22s8-3.22 8-8.2C20 10.48 17.33 6.55 12 2z"/></svg>Mezi mosty</a>` : ''}
             <a href="fotogalerie.html">Galerie</a>
@@ -412,7 +412,7 @@ function vlozMobileNav() {
         },
         {
             href: 'aktuality.html',
-            label: 'Aktuality',
+            label: 'Co je nového?',
             barva: '#fbc02d',
             ikona: `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`
         },
