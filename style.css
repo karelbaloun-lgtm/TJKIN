@@ -2173,7 +2173,8 @@ body.maj-mode #hlavni-logo {
     overflow: hidden;
     align-items: center;
     gap: 0;
-    transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                width  0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (max-width: 768px) {
@@ -2183,6 +2184,7 @@ body.maj-mode #hlavni-logo {
 
 .mob-nav--collapsed {
     height: 52px;
+    width: calc(100% - 110px);
 }
 
 .mob-nav__item {
