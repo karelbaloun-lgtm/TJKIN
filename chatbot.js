@@ -21,6 +21,12 @@ function initChatbot() {
         align-items: flex-end;
         gap: 12px;
         font-family: 'Barlow', 'Segoe UI', sans-serif;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #kin-chat-widget.skryty-scroll {
+        transform: translateX(calc(100% + 32px));
+        opacity: 0;
     }
 
     #kin-chat-window {
@@ -583,6 +589,30 @@ function initChatbot() {
             setTimeout(function() { if (fabHint) { fabHint.remove(); fabHint = null; } }, 6000);
         }
     }, 10000);
+
+    // Schovat widget při scrollu dolů, ukázat při scrollu nahoru
+    (function() {
+        var widget = document.getElementById('kin-chat-widget');
+        if (!widget) return;
+        var lastY = window.scrollY;
+        var ticking = false;
+        function update() {
+            var y = window.scrollY;
+            var chatOpen = !chatWindow.classList.contains('skryto');
+            if (chatOpen || y < 60) {
+                widget.classList.remove('skryty-scroll');
+            } else if (y > lastY + 4) {
+                widget.classList.add('skryty-scroll');
+            } else if (y < lastY - 4) {
+                widget.classList.remove('skryty-scroll');
+            }
+            lastY = y;
+            ticking = false;
+        }
+        window.addEventListener('scroll', function() {
+            if (!ticking) { requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+    }());
 
     fab.addEventListener('click', function() {
         clearTimeout(hintTimer);
