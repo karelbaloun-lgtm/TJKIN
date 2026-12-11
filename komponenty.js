@@ -469,6 +469,29 @@ function vlozMobileNav() {
             this.setAttribute('aria-current', 'page');
         });
     });
+
+    // Expand/collapse on scroll direction
+    (function() {
+        var nav = document.querySelector('.mob-nav');
+        if (!nav) return;
+        var lastY = window.scrollY;
+        var ticking = false;
+        function update() {
+            var y = window.scrollY;
+            if (y < 60) {
+                nav.classList.remove('mob-nav--collapsed');
+            } else if (y > lastY + 4) {
+                nav.classList.add('mob-nav--collapsed');
+            } else if (y < lastY - 4) {
+                nav.classList.remove('mob-nav--collapsed');
+            }
+            lastY = y;
+            ticking = false;
+        }
+        window.addEventListener('scroll', function() {
+            if (!ticking) { requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+    }());
 }
 
 /* =========================================
