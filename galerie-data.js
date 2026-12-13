@@ -5,6 +5,40 @@
    ========================================= */
 const GALERIE = {
 
+    mcr_ml_zactvo_26: {
+        nazev: "Zimní MČR mladšího žactva – Prostějov 2026",
+        datum: "12.–13.12.2026",
+        misto: "Prostějov",
+        slozka: "images/fotogalerie/2026/mcr_ml_zactvo_26/",
+        fotky: [
+            "20261212_093607.jpg",
+            "20261212_093921.jpg",
+            "20261212_100703.jpg",
+            "20261212_104930.jpg",
+            "20261212_111857.jpg",
+            "20261212_124636.jpg",
+            "20261212_125838.jpg",
+            "20261212_162344.jpg",
+            "20261212_164056.jpg",
+            "20261212_180249.jpg",
+            "20261212_180900.jpg",
+            "20261212_180911.jpg",
+            "20261212_182838.jpg",
+            "20261212_182841.jpg",
+            "20261212_182842.jpg",
+            "20261213_120700.jpg",
+            "20261213_121834.jpg",
+            "20261213_122519.jpg",
+            "20261213_132213.jpg",
+            "20261213_132215.jpg",
+            "20261213_132217.jpg",
+            "20261213_132509.jpg",
+            "20261213_132510.jpg"
+        ],
+        popisek: "Ela Kubálková a Zoe Tůmová na Zimním MČR mladšího žactva v Prostějově 12.–13. 12. 2026. Ela 3× mistryně ČR (200m Motýlek, 800m VZ, 400m VZ), nový KIN rekord na 400m Polohový závod. Zoe: 2× stříbro + bronz.",
+        video: null
+    },
+
     zkpst_26: {
         nazev: "Zimní krajský přebor – Strakonice 2026",
         datum: "21.–22.11.2026",
