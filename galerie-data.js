@@ -33,7 +33,18 @@ const GALERIE = {
             "20261213_132215.jpg",
             "20261213_132217.jpg",
             "20261213_132509.jpg",
-            "20261213_132510.jpg"
+            "20261213_132510.jpg",
+            "IMG_2477.jpg",
+            "IMG_2478.jpg",
+            "IMG_2479.jpg",
+            "IMG_2480.jpg",
+            "IMG_1273.jpg",
+            "IMG_1988.jpg",
+            "IMG_1989.jpg",
+            "IMG_2251.jpg",
+            "IMG_2253.jpg",
+            "IMG_3509.jpg",
+            "IMG_3514.jpg"
         ],
         popisek: "Ela Kubálková a Zoe Tůmová na Zimním MČR mladšího žactva v Prostějově 12.–13. 12. 2026. Ela 3× mistryně ČR (200m Motýlek, 800m VZ, 400m VZ), nový KIN rekord na 400m Polohový závod. Zoe: 2× stříbro + bronz.",
         video: null
