@@ -5,6 +5,29 @@
    ========================================= */
 const GALERIE = {
 
+    vienna_26: {
+        nazev: "Vienna Aquatic Xmas Swim 2026",
+        datum: "20.12.2026",
+        misto: "Vídeň – Hallenbad Floridsdorf",
+        slozka: "images/fotogalerie/2026/vienna_26/",
+        fotky: [
+            "WhatsApp Image 2026-12-20 at 11.55.30.jpeg",
+            "WhatsApp Image 2026-12-20 at 11.55.30 (1).jpeg",
+            "WhatsApp Image 2026-12-20 at 11.55.30 (2).jpeg",
+            "WhatsApp Image 2026-12-20 at 11.55.30 (3).jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.36.jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.36 (1).jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.36 (2).jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.37.jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.37 (1).jpeg",
+            "WhatsApp Image 2026-12-20 at 06.30.37 (2).jpeg",
+            "WhatsApp Image 2026-12-20 at 12.00.53.jpeg",
+            "WhatsApp Image 2026-12-20 at 12.00.53 (1).jpeg"
+        ],
+        popisek: "Ela Kubálková, Zoe Tůmová a Jan Kubálek na Vienna Aquatic Xmas Swim 20. 12. 2026.",
+        video: null
+    },
+
     mcr_ml_zactvo_26: {
         nazev: "Zimní MČR mladšího žactva – Prostějov 2026",
         datum: "12.–13.12.2026",
