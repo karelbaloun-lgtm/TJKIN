@@ -147,6 +147,16 @@ def fetch_year_competitions(year: int) -> list[dict]:
     return json.loads(data.decode("utf-8"))
 
 
+def years_to_fetch(today: dt.date, days: int) -> list[int]:
+    """API vrací jen jeden rok -> po Novém roce je potřeba i loňský seznam.
+
+    Čekající závod mohl skončit až `days` dní před zařazením do fronty, kde pak
+    smí být dalších PENDING_MAX_DAYS dní.
+    """
+    oldest = today - dt.timedelta(days=days + PENDING_MAX_DAYS)
+    return list(range(oldest.year, today.year + 1))
+
+
 def recent_pool_competitions(comps: list[dict], today: dt.date, days: int,
                              extra_ids: set[int]) -> list[dict]:
     lo = today - dt.timedelta(days=days)
@@ -702,11 +712,12 @@ def main() -> int:
             print(f"- **{pid}** – přes {PENDING_MAX_DAYS} dní bez výsledků "
                   f"(čeká se od {since}) → vyřazeno ze sledování")
 
-    try:
-        comps_raw = fetch_year_competitions(today.year)
-    except Exception as e:  # noqa: BLE001
-        print(f"**CHYBA:** nepodařilo se stáhnout seznam závodů: {e}")
-        comps_raw = []
+    comps_raw = []
+    for year in years_to_fetch(today, args.days):
+        try:
+            comps_raw += fetch_year_competitions(year)
+        except Exception as e:  # noqa: BLE001
+            print(f"**CHYBA:** nepodařilo se stáhnout seznam závodů {year}: {e}")
 
     if args.comp:
         wanted = set(args.comp)
@@ -722,6 +733,11 @@ def main() -> int:
         print("_V zadaném okně nebyl nalezen žádný bazénový plavecký závod._\n")
 
     checked, all_hits, all_kin_hits, new_pending = [], [], [], []
+    # čekající závody, které v seznamu chybí (např. výpadek API), nesmí z fronty tiše zmizet
+    missing = sorted(pending - {c["id"] for c in comps}) if not args.comp else []
+    if missing:
+        print(f"- Čekající závody nenalezené v seznamu (zůstávají ve frontě): {', '.join(map(str, missing))}")
+        new_pending.extend(missing)
     pdf_manual: list[tuple[str, list[str]]] = []
     records, catname = load_records(REKORDY_HTML)
     kin_records, kin_catname = load_records(REKORDY_KIN_HTML)
